@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Chuyển tiếp xác thực | Góc Nhìn Từ Sách Kinh Doanh</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #FBF8F2; color: #0B1D3A; max-width: 640px; margin: 60px auto; padding: 28px; text-align: center; }
+    .hop { background: #fff; border: 1px solid #E6DFD2; border-radius: 16px; padding: 32px; box-shadow: 0 8px 28px rgba(11,29,58,0.06); }
+    a.nut { display: inline-block; margin-top: 18px; padding: 12px 24px; background: #143566; color: #fff; border-radius: 10px; text-decoration: none; font-weight: 700; }
+    p.phu { color: #3B4C66; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="hop">
+    <h1>Đang hoàn tất kết nối an toàn</h1>
+    <p id="trang-thai">Hệ thống đang chuyển mã xác nhận về công cụ cục bộ trên máy bạn để tự động lưu kín vào tệp <code>.env</code>.</p>
+    <p id="nut-vung"></p>
+    <p class="phu">Trang này hoàn toàn tĩnh, không gửi hoặc lưu dữ liệu lên bất kỳ máy chủ nào khác.</p>
+  </div>
+  <script>
+    (function () {
+      var qs = window.location.search ? window.location.search.slice(1) : '';
+      var params = new URLSearchParams(qs);
+      var state = params.get('state') || 'meta';
+      var dich = 'http://127.0.0.1:8766/callback/' + encodeURIComponent(state) + (qs ? '?' + qs : '');
+      var trangThai = document.getElementById('trang-thai');
+      var nutVung = document.getElementById('nut-vung');
+      if (params.get('code') || params.get('error')) {
+        nutVung.innerHTML = '<a class="nut" href="' + dich + '">Bấm vào đây nếu không tự chuyển</a>';
+        setTimeout(function () { window.location.replace(dich); }, 300);
+      } else {
+        trangThai.textContent = 'Trang chuyển tiếp xác thực đã sẵn sàng. Không có mã xác nhận nào trong đường dẫn hiện tại.';
+      }
+    })();
+  </script>
+</body>
+</html>
