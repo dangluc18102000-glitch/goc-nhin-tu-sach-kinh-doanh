@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dangluc18102000-glitch.github.io/goc-nhin-tu-sach-kinh-doanh/sitemap.xml
